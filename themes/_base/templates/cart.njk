@@ -1,0 +1,19 @@
+{% extends "layout.njk" %}
+{% block title %}Cart · {{ store.name }}{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+{% if items.length %}
+<ul class="lines">
+{% for item in items %}
+  <li>
+    {% if item.image_id %}<img src="/images/{{ item.image_id }}" alt="">{% else %}<span class="noimg"></span>{% endif %}
+    <div><a href="/products/{{ item.id }}">{{ item.title }}</a><br><span class="muted">{{ item.price_cents | money(store.currency) }}</span>{% if not item.available %}<br><span class="sold">Only {{ item.stock }} left</span>{% endif %}</div>
+    <form method="post" action="/cart/update" class="buy"><input type="hidden" name="product_id" value="{{ item.id }}"><input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="99" aria-label="Quantity"><button class="button quiet">Update</button></form>
+    <strong>{{ item.total_cents | money(store.currency) }}</strong>
+  </li>
+{% endfor %}
+</ul>
+<p class="total">Subtotal <strong>{{ subtotal_cents | money(store.currency) }}</strong></p>
+<p class="total"><a class="button" href="/checkout">Checkout</a></p>
+{% else %}<p>Your cart is empty. <a href="/products">Browse the shop</a>.</p>{% endif %}
+{% endblock %}

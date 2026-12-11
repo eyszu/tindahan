@@ -1,0 +1,4 @@
+{% extends "layout.njk" %}{% block title %}Products{% endblock %}{% block main %}<div class="row"><h1>Products</h1><a class="btn" href="/admin/products/new">Add product</a></div>
+<div class="card"><table><tr><th></th><th>Title</th><th>Price</th><th>Stock</th><th>Visible</th></tr>
+{% for p in products %}<tr><td>{% if p.image_id %}<img class="mini" src="/images/{{ p.image_id }}" alt="">{% endif %}</td><td><a href="/admin/products/{{ p.id }}">{{ p.title }}</a></td><td>{{ p.price_cents | money(store.currency) }}</td><td>{{ p.stock }}</td><td>{{ "yes" if p.published else "no" }}</td></tr>
+{% else %}<tr><td colspan="5" class="mute">No products yet.</td></tr>{% endfor %}</table></div>{% endblock %}

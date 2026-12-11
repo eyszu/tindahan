@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Admin{% endblock %} · {{ store.store_name }}</title>
+<style>
+:root{--ink:#1d2521;--mute:#69736d;--line:#dfe4e1;--bg:#f6f7f6;--accent:#146c4a}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none}nav strong{margin-right:12px}nav form{margin-left:auto}
+main{max-width:920px;margin:0 auto;padding:24px 16px}h1{font-size:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--mute)}
+label{display:block;margin:12px 0 4px;font-weight:600}input:not([type=checkbox]):not([type=hidden]),select,textarea{width:100%;padding:9px;border:1px solid #c4ccc8;border-radius:7px;font:inherit;background:#fff}
+textarea{min-height:130px}button,.btn{display:inline-block;padding:8px 14px;border:0;border-radius:7px;background:var(--accent);color:#fff;font:inherit;cursor:pointer;text-decoration:none}
+button.quiet{background:#e8ece9;color:var(--ink)}button.danger{background:#a62d2d}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ok{background:#e3f3ea;padding:10px 14px;border-radius:8px}.err{background:#fbe9e9;padding:10px 14px;border-radius:8px}.mute{color:var(--mute)}
+.thumbs img{width:110px;height:110px;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px}.mini{width:44px;height:44px;object-fit:cover;border-radius:6px}
+</style></head><body>
+{% if signedIn %}<nav><strong>{{ store.store_name }}</strong><a href="/admin">Orders</a><a href="/admin/products">Products</a><a href="/admin/journal">Journal</a><a href="/admin/themes">Themes</a><a href="/admin/settings">Settings</a><a href="/" target="_blank">View store</a>
+<form method="post" action="/admin/logout"><button class="quiet">Sign out</button></form></nav>{% endif %}
+<main>{% if ok %}<p class="ok">{{ ok }}</p>{% endif %}{% if error %}<p class="err">{{ error }}</p>{% endif %}{% block main %}{% endblock %}</main>
+</body></html>

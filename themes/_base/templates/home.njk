@@ -1,0 +1,8 @@
+{% extends "layout.njk" %}
+{% from "partials.njk" import card %}
+{% block content %}
+<section class="hero"><h1>{{ store.name }}</h1><p>{{ store.tagline }}</p><a class="button" href="/products">Shop now</a></section>
+<h2>New arrivals</h2>
+<div class="grid">{% for p in products %}{{ card(p, store.currency) }}{% else %}<p>No products yet.</p>{% endfor %}</div>
+{% if posts.length %}<h2>From the journal</h2><div class="posts">{% for post in posts %}<article><h3><a href="/journal/{{ post.slug }}">{{ post.title }}</a></h3><p>{{ post.excerpt }}</p></article>{% endfor %}</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% macro card(product, currency) %}
+<a class="card" href="/products/{{ product.id }}">
+  {% if product.image_id %}<img src="/images/{{ product.image_id }}" alt="{{ product.title }}" loading="lazy">{% else %}<span class="noimg" aria-hidden="true"></span>{% endif %}
+  <h3>{{ product.title }}</h3>
+  <p class="price">{{ product.price_cents | money(currency) }}{% if product.stock < 1 %} <span class="sold">Sold out</span>{% endif %}</p>
+</a>
+{% endmacro %}

@@ -1,0 +1,23 @@
+{% extends "layout.njk" %}
+{% block title %}{{ product.title }} · {{ store.name }}{% endblock %}
+{% block content %}
+<article class="product">
+  <div class="gallery">
+    {% for image in images %}<img id="img-{{ loop.index }}" src="/images/{{ image.id }}" alt="{{ product.title }}, photo {{ loop.index }}">{% else %}<span class="noimg"></span>{% endfor %}
+    {% if images.length > 1 %}<div class="thumbs">{% for image in images %}<a href="#img-{{ loop.index }}"><img src="/images/{{ image.id }}" alt="Photo {{ loop.index }}"></a>{% endfor %}</div>{% endif %}
+  </div>
+  <div class="info">
+    <h1>{{ product.title }}</h1>
+    <p class="price">{{ product.price_cents | money(store.currency) }}</p>
+    {% if product.stock > 0 %}
+    <form method="post" action="/cart/add" class="buy">
+      <input type="hidden" name="product_id" value="{{ product.id }}">
+      <label>Qty <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}"></label>
+      <button class="button">Add to cart</button>
+    </form>
+    <p class="muted">{{ product.stock }} in stock</p>
+    {% else %}<p class="sold">Sold out</p>{% endif %}
+    <p class="description">{{ product.description }}</p>
+  </div>
+</article>
+{% endblock %}

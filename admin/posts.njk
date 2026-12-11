@@ -1,0 +1,4 @@
+{% extends "layout.njk" %}{% block title %}Journal{% endblock %}{% block main %}<div class="row"><h1>Journal</h1><a class="btn" href="/admin/journal/new">Write</a></div>
+<div class="card"><table><tr><th>Title</th><th>Address</th><th>Status</th></tr>
+{% for p in posts %}<tr><td><a href="/admin/journal/{{ p.id }}">{{ p.title }}</a></td><td>/journal/{{ p.slug }}</td><td>{{ "published" if p.published else "draft" }}</td></tr>
+{% else %}<tr><td colspan="3" class="mute">No posts yet.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,5 @@
+.top{background:var(--accent);color:var(--on_accent);position:sticky;top:0;z-index:2}
+.awning{height:18px;background:repeating-linear-gradient(90deg,var(--highlight) 0 28px,var(--accent) 28px 56px);border-radius:0 0 12px 12px}
+.hero{background:var(--highlight);border-radius:28px;color:#22301f;margin-bottom:28px;padding:48px 20px}
+.card{background:#fff;color:#22301f;padding:10px 10px 14px;border-radius:20px;box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 35%,transparent)}
+.card:hover{transform:translateY(-3px)}.price{color:var(--accent)}.button{border-radius:999px}

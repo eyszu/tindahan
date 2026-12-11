@@ -1,0 +1,12 @@
+{% extends "layout.njk" %}
+{% block title %}Order received · {{ store.name }}{% endblock %}
+{% block content %}
+<h1>Thank you! Order received.</h1>
+<p>Your order number is <strong>{{ order.code }}</strong>. A confirmation is on its way to {{ order.email }}.</p>
+<div class="summary">
+  {% for item in items %}<p>{{ item.quantity }} × {{ item.title }} <span>{{ item.total_cents | money(order.currency) }}</span></p>{% endfor %}
+  <p>Shipping <span>{{ order.shipping_cents | money(order.currency) }}</span></p>
+  <p><strong>Total</strong> <strong>{{ order.total_cents | money(order.currency) }}</strong></p>
+</div>
+<p><a href="/products">Continue shopping</a></p>
+{% endblock %}

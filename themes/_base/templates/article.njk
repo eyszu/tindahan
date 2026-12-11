@@ -1,0 +1,5 @@
+{% extends "layout.njk" %}
+{% block title %}{{ post.title }} · {{ store.name }}{% endblock %}
+{% block content %}
+<article class="entry"><p class="muted">{{ post.published_at | date }}</p><h1>{{ post.title }}</h1>{{ post.html | safe }}</article>
+{% endblock %}

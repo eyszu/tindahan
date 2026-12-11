@@ -1,0 +1,8 @@
+.top{flex-direction:column;gap:6px;padding:40px 18px 18px;border-bottom:1px solid #e6e0d6}
+.brand{font-weight:400;font-size:34px;letter-spacing:.18em;text-transform:uppercase}
+.nav{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h1,h2{font-weight:400;text-align:center}
+.hero{padding:76px 0}.hero p{font-style:italic;font-family:var(--heading_font)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:48px 32px}
+.card{text-align:center}.card h3{font-weight:400}.card img,.card .noimg{aspect-ratio:4/5}
+.button{text-transform:uppercase;letter-spacing:.12em;font-size:13px;padding:14px 28px}

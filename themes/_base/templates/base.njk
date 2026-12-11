@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ store.name }}{% endblock %}</title>
+<meta name="description" content="{{ store.tagline }}">
+<link rel="stylesheet" href="{{ theme.assets }}/base.css">
+<link rel="stylesheet" href="{{ theme.assets }}/theme.css">
+<style>:root{ {% for key, value in theme.settings %}--{{ key }}: {{ value | safe }};{% endfor %} }</style>
+</head>
+<body>
+{% block header %}
+<header class="top">
+  <a class="brand" href="/">{{ store.name }}</a>
+  {% include "nav.njk" %}
+</header>
+{% endblock %}
+<main>{% block content %}{% endblock %}</main>
+{% block footer %}<footer class="foot">© {{ year }} {{ store.name }} · {{ store.tagline }}</footer>{% endblock %}
+</body>
+</html>

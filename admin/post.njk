@@ -1,0 +1,7 @@
+{% extends "layout.njk" %}{% block title %}{{ post.title or "New post" }}{% endblock %}{% block main %}<h1>{{ post.title or "New post" }}</h1>
+<form class="card" method="post" action="/admin/journal{% if post.id %}/{{ post.id }}{% endif %}">
+<label for="t">Title</label><input id="t" name="title" required maxlength="150" value="{{ post.title }}">
+<label for="s">Address (optional)</label><input id="s" name="slug" maxlength="80" value="{{ post.slug }}">
+<label for="b">Content (Markdown)</label><textarea id="b" name="body" required style="min-height:340px;font-family:ui-monospace,monospace">{{ post.body }}</textarea>
+<label><input type="checkbox" name="published" {% if post.published %}checked{% endif %}> Published</label><p><button>Save</button></p></form>
+{% if post.id %}<form method="post" action="/admin/journal/{{ post.id }}/delete"><button class="danger">Delete post</button></form>{% endif %}{% endblock %}

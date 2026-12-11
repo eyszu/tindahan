@@ -1,0 +1,3 @@
+{ "name": "Banig", "description": "Woven editorial: magazine layout with a featured product and journal column",
+  "settings": { "accent": "#b4341f", "on_accent": "#fff8ef", "background": "#f3ead9", "text": "#241c14",
+    "heading_font": "'Iowan Old Style', Palatino, Georgia, serif", "body_font": "Georgia, serif", "radius": "0px" } }

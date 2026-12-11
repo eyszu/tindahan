@@ -1,0 +1,3 @@
+{ "name": "Palengke", "description": "Bright market stall: bold colour, rounded cards, striped awning",
+  "settings": { "accent": "#0f7b4f", "on_accent": "#ffffff", "highlight": "#ffc83d", "background": "#fffaf0", "text": "#22301f",
+    "heading_font": "'Trebuchet MS', 'Segoe UI', sans-serif", "body_font": "'Segoe UI', system-ui, sans-serif", "radius": "16px" } }

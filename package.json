@@ -1,0 +1,14 @@
+{
+  "name": "tindahan",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "bun src/server.js",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "mortred": "^1.0.0",
+    "nunjucks": "3.2.4"
+  }
+}

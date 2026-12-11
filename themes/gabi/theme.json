@@ -1,0 +1,3 @@
+{ "name": "Gabi", "description": "Night market: dark surfaces, neon accent, side navigation",
+  "settings": { "accent": "#d4ff3f", "on_accent": "#111111", "background": "#0e0f13", "text": "#e9ebf1",
+    "heading_font": "'Arial Narrow', 'Roboto Condensed', Arial, sans-serif", "body_font": "system-ui, sans-serif", "radius": "6px" } }

@@ -1,0 +1,3 @@
+{ "name": "Capiz", "description": "Quiet and airy: shell white, serif headings, centred masthead",
+  "settings": { "accent": "#8a6d4b", "on_accent": "#ffffff", "background": "#fbfaf7", "text": "#2f2b26",
+    "heading_font": "Georgia, 'Times New Roman', serif", "body_font": "'Helvetica Neue', Arial, sans-serif", "radius": "2px" } }

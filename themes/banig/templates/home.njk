@@ -1,0 +1,17 @@
+{% extends "layout.njk" %}
+{% from "partials.njk" import card %}
+{% block content %}
+{% set lead = products[0] %}
+<section class="feature">
+  <div>{% if lead and lead.image_id %}<img src="/images/{{ lead.image_id }}" alt="{{ lead.title }}">{% else %}<span class="noimg"></span>{% endif %}</div>
+  <div>
+    <p class="muted">{{ store.tagline }}</p>
+    <h1>{% if lead %}{{ lead.title }}{% else %}{{ store.name }}{% endif %}</h1>
+    {% if lead %}<p class="price">{{ lead.price_cents | money(store.currency) }}</p><a class="button" href="/products/{{ lead.id }}">View piece</a>{% endif %}
+  </div>
+</section>
+<div class="columns">
+  <section><h2>In the shop</h2><div class="grid">{% for p in products %}{% if not loop.first %}{{ card(p, store.currency) }}{% endif %}{% endfor %}</div><p><a href="/products">See everything →</a></p></section>
+  <aside><h2>Journal</h2>{% for post in posts %}<article><h3><a href="/journal/{{ post.slug }}">{{ post.title }}</a></h3><p>{{ post.excerpt }}</p></article>{% else %}<p>Stories soon.</p>{% endfor %}</aside>
+</div>
+{% endblock %}

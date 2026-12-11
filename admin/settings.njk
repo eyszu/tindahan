@@ -1,0 +1,8 @@
+{% extends "layout.njk" %}{% block title %}Settings{% endblock %}{% block main %}<h1>Settings</h1><form class="card" method="post" action="/admin/settings">
+<label for="n">Store name</label><input id="n" name="store_name" required maxlength="60" value="{{ store.store_name }}">
+<label for="t">Tagline</label><input id="t" name="tagline" maxlength="140" value="{{ store.tagline }}">
+<label for="e">Seller email (new orders go here; defaults to the admin email)</label><input id="e" name="seller_email" type="email" value="{{ store.seller_email }}">
+<label for="c">Currency</label><input id="c" name="currency" required maxlength="3" value="{{ store.currency }}">
+<label for="f">Flat shipping fee</label><input id="f" name="shipping_fee" inputmode="decimal" value="{{ store.shipping_fee_cents | amount }}">
+<label for="g">Google tag ID (G-…, AW-… or GTM-…; leave empty to disable)</label><input id="g" name="google_tag_id" value="{{ store.google_tag_id }}">
+<p><button>Save settings</button></p></form>{% endblock %}

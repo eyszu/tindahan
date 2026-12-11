@@ -1,0 +1,5 @@
+{% extends "layout.njk" %}{% block title %}Orders{% endblock %}{% block main %}<h1>Orders</h1>
+{% if waiting %}<p class="mute">{{ waiting }} email(s) waiting to be sent.</p>{% endif %}
+<div class="card"><table><tr><th>Order</th><th>Placed</th><th>Customer</th><th>Status</th><th>Total</th></tr>
+{% for o in orders %}<tr><td><a href="/admin/orders/{{ o.id }}">{{ o.code }}</a></td><td>{{ o.created_at | when }}</td><td>{{ o.customer_name }}</td><td>{{ o.status }}</td><td>{{ o.total_cents | money(o.currency) }}</td></tr>
+{% else %}<tr><td colspan="5" class="mute">No orders yet.</td></tr>{% endfor %}</table></div>{% endblock %}

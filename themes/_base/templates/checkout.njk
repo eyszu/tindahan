@@ -1,0 +1,23 @@
+{% extends "layout.njk" %}
+{% block title %}Checkout · {{ store.name }}{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+{% for message in errors %}<p class="alert" role="alert">{{ message }}</p>{% endfor %}
+<div class="checkout">
+  <form method="post" action="/checkout" class="fields">
+    <input type="hidden" name="token" value="{{ token }}">
+    <label>Full name <input name="name" required maxlength="80" autocomplete="name" value="{{ values.name }}"></label>
+    <label>Email <input name="email" type="email" required autocomplete="email" value="{{ values.email }}"></label>
+    <label>Phone <input name="phone" type="tel" required autocomplete="tel" value="{{ values.phone }}"></label>
+    <label>Delivery address <textarea name="address" required maxlength="400" autocomplete="street-address">{{ values.address }}</textarea></label>
+    <label>Note (optional) <textarea name="note" maxlength="500">{{ values.note }}</textarea></label>
+    <button class="button">Place order</button>
+    <p class="muted">No online payment yet. We will contact you to arrange payment.</p>
+  </form>
+  <aside class="summary">
+    {% for item in items %}<p>{{ item.quantity }} × {{ item.title }} <span>{{ item.total_cents | money(store.currency) }}</span></p>{% endfor %}
+    <p>Shipping <span>{{ shipping_cents | money(store.currency) }}</span></p>
+    <p><strong>Total</strong> <strong>{{ total_cents | money(store.currency) }}</strong></p>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "layout.njk" %}{% block title %}{{ product.title or "New product" }}{% endblock %}{% block main %}<h1>{{ product.title or "New product" }}</h1>
+<form class="card" method="post" enctype="multipart/form-data" action="/admin/products{% if product.id %}/{{ product.id }}{% endif %}">
+<label for="t">Title</label><input id="t" name="title" required maxlength="150" value="{{ product.title }}">
+<label for="d">Description</label><textarea id="d" name="description" maxlength="5000">{{ product.description }}</textarea>
+<label for="p">Price ({{ store.currency }})</label><input id="p" name="price" required inputmode="decimal" value="{% if product.id %}{{ product.price_cents | amount }}{% endif %}">
+<label for="s">Stock</label><input id="s" name="stock" type="number" min="0" required value="{{ product.stock }}">
+<label for="i">Add images (PNG, JPEG, GIF, WebP; up to 8 at a time, 5 MB each)</label><input id="i" type="file" name="images" accept="image/png,image/jpeg,image/gif,image/webp" multiple>
+<label><input type="checkbox" name="published" {% if product.published %}checked{% endif %}> Visible in store</label>
+<p><button>Save product</button></p></form>
+{% if images.length %}<div class="card"><h2>Images</h2><p class="mute">The first one is the cover.</p><div class="row thumbs">{% for image in images %}
+<form method="post" action="/admin/products/{{ product.id }}/images"><img src="/images/{{ image.id }}" alt=""><input type="hidden" name="image_id" value="{{ image.id }}">
+<button class="quiet" name="action" value="cover">Cover</button> <button class="danger" name="action" value="delete">Delete</button></form>{% endfor %}</div></div>{% endif %}
+{% if product.id %}<form method="post" action="/admin/products/{{ product.id }}/delete"><button class="danger">Delete product</button></form>{% endif %}{% endblock %}
