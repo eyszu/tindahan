@@ -1,0 +1,1 @@
+{% macro status(value) %}{% set tone = {pending: 'warning', confirmed: 'info', shipped: 'primary', completed: 'success', cancelled: 'danger', published: 'success', draft: 'secondary', visible: 'success', hidden: 'secondary'}[value] %}<span class="badge badge-subtle theme-{{ tone }} fg-emphasis-{{ tone }}">{{ value }}</span>{% endmacro %}

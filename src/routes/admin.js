@@ -7,6 +7,7 @@ import { isSafeSetting, money, BUILTIN } from '../themes.js'
 import { isTagId } from './store.js'
 
 const VIEWS = new URL('../../admin/', import.meta.url).pathname
+const ASSETS = new URL('../../admin/assets/', import.meta.url).pathname
 const STATUSES = ['pending', 'confirmed', 'shipped', 'completed', 'cancelled']
 
 export function imageType(bytes) {
@@ -41,7 +42,8 @@ export function adminRoutes({ sql, settings, themes, auth, rate }) {
   views.addFilter('when', (d) => new Date(d).toLocaleString('en-PH', { timeZone: 'Asia/Manila' }))
 
   const render = async (req, res, view, data = {}) => res.html(views.render(`${view}.njk`, {
-    store: await settings.all(), ok: text(req.query.ok, 100), signedIn: view !== 'login' && req.path !== '/login', ...data,
+    store: await settings.all(), ok: text(req.query.ok, 100), signedIn: view !== 'login' && req.path !== '/login',
+    section: req.path.split('/')[1] || 'orders', ...data,
   }))
   const done = (res, path, message) => res.redirect(303, `/admin${path}?ok=${encodeURIComponent(message)}`)
 
@@ -49,10 +51,14 @@ export function adminRoutes({ sql, settings, themes, auth, rate }) {
   const photos = mortred.multipart({ limit: '42mb', maxFileSize: '5mb', maxFiles: 8, maxFieldSize: '20kb' }).array('images', 8)
   const themeFile = mortred.multipart({ limit: '6mb', maxFiles: 1 }).single('theme')
 
+  // Mounted before the no-store header (so the CSS is cached) and before auth (the login page needs it).
+  admin.use('/assets', mortred.static(ASSETS, { maxAge: 86_400_000, index: false }))
+
   admin.use((req, res, next) => {
     res.set({
       'cache-control': 'no-store',
-      'content-security-policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+      // The Minty stylesheet imports the Montserrat font from Google Fonts.
+      'content-security-policy': "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
     })
     return next()
   })

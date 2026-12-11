@@ -1,5 +1,20 @@
-{% extends "layout.njk" %}{% block title %}{{ order.code }}{% endblock %}{% block main %}<h1>Order {{ order.code }}</h1>
-<div class="card"><table><tr><th>Item</th><th>Qty</th><th>Price</th></tr>{% for i in items %}<tr><td>{{ i.title }}</td><td>{{ i.quantity }}</td><td>{{ i.price_cents | money(order.currency) }}</td></tr>{% endfor %}</table>
-<p>Subtotal {{ order.subtotal_cents | money(order.currency) }} · Shipping {{ order.shipping_cents | money(order.currency) }} · <strong>Total {{ order.total_cents | money(order.currency) }}</strong></p></div>
-<div class="card"><p><strong>{{ order.customer_name }}</strong><br>{{ order.email }}<br>{{ order.phone }}</p><p style="white-space:pre-line">{{ order.address }}</p>{% if order.note %}<p class="mute">Note: {{ order.note }}</p>{% endif %}</div>
-<div class="card"><form method="post" action="/admin/orders/{{ order.id }}/status" class="row"><select name="status" style="width:auto">{% for s in statuses %}<option {% if s == order.status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><button>Update status</button></form></div>{% endblock %}
+{% extends "layout.njk" %}{% from "macros.njk" import status %}{% block title %}{{ order.code }}{% endblock %}
+{% block main %}
+<div class="d-flex flex-wrap gap-3 align-items-center mb-3"><h1 class="mb-0">Order {{ order.code }}</h1>{{ status(order.status) }}</div>
+<div class="card mb-4"><div class="card-body table-responsive">
+  <table class="table">
+    <thead><tr><th>Item</th><th>Qty</th><th>Price</th></tr></thead>
+    <tbody>{% for i in items %}<tr><td>{{ i.title }}</td><td>{{ i.quantity }}</td><td>{{ i.price_cents | money(order.currency) }}</td></tr>{% endfor %}</tbody>
+  </table>
+  <div>Subtotal {{ order.subtotal_cents | money(order.currency) }} · Shipping {{ order.shipping_cents | money(order.currency) }} · <strong>Total {{ order.total_cents | money(order.currency) }}</strong></div>
+</div></div>
+<div class="card mb-4"><div class="card-header">Customer</div><div class="card-body">
+  <div><strong>{{ order.customer_name }}</strong><br>{{ order.email }}<br>{{ order.phone }}</div>
+  <div class="address">{{ order.address }}</div>
+  {% if order.note %}<div class="fg-3">Note: {{ order.note }}</div>{% endif %}
+</div></div>
+<form method="post" action="/admin/orders/{{ order.id }}/status" class="d-flex flex-wrap gap-2">
+  <select class="form-control status-select" name="status" aria-label="Order status">{% for s in statuses %}<option {% if s == order.status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  <button class="btn-solid theme-primary">Update status</button>
+</form>
+{% endblock %}

@@ -1,5 +1,14 @@
-{% extends "layout.njk" %}{% block title %}Orders{% endblock %}{% block main %}<h1>Orders</h1>
-{% if waiting %}<p class="mute">{{ waiting }} email(s) waiting to be sent.</p>{% endif %}
-<div class="card"><table><tr><th>Order</th><th>Placed</th><th>Customer</th><th>Status</th><th>Total</th></tr>
-{% for o in orders %}<tr><td><a href="/admin/orders/{{ o.id }}">{{ o.code }}</a></td><td>{{ o.created_at | when }}</td><td>{{ o.customer_name }}</td><td>{{ o.status }}</td><td>{{ o.total_cents | money(o.currency) }}</td></tr>
-{% else %}<tr><td colspan="5" class="mute">No orders yet.</td></tr>{% endfor %}</table></div>{% endblock %}
+{% extends "layout.njk" %}{% from "macros.njk" import status %}{% block title %}Orders{% endblock %}
+{% block main %}
+<h1 class="mb-3">Orders</h1>
+{% if waiting %}<div class="alert theme-info fg-emphasis-info">{{ waiting }} email(s) waiting to be sent.</div>{% endif %}
+<div class="card"><div class="card-body table-responsive">
+<table class="table table-hover mb-0">
+  <thead><tr><th>Order</th><th>Placed</th><th>Customer</th><th>Status</th><th>Total</th></tr></thead>
+  <tbody>
+  {% for o in orders %}<tr><td><a href="/admin/orders/{{ o.id }}">{{ o.code }}</a></td><td>{{ o.created_at | when }}</td><td>{{ o.customer_name }}</td><td>{{ status(o.status) }}</td><td class="text-nowrap">{{ o.total_cents | money(o.currency) }}</td></tr>
+  {% else %}<tr><td colspan="5" class="fg-3">No orders yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div></div>
+{% endblock %}

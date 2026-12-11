@@ -1,8 +1,15 @@
-{% extends "layout.njk" %}{% block title %}Settings{% endblock %}{% block main %}<h1>Settings</h1><form class="card" method="post" action="/admin/settings">
-<label for="n">Store name</label><input id="n" name="store_name" required maxlength="60" value="{{ store.store_name }}">
-<label for="t">Tagline</label><input id="t" name="tagline" maxlength="140" value="{{ store.tagline }}">
-<label for="e">Seller email (new orders go here; defaults to the admin email)</label><input id="e" name="seller_email" type="email" value="{{ store.seller_email }}">
-<label for="c">Currency</label><input id="c" name="currency" required maxlength="3" value="{{ store.currency }}">
-<label for="f">Flat shipping fee</label><input id="f" name="shipping_fee" inputmode="decimal" value="{{ store.shipping_fee_cents | amount }}">
-<label for="g">Google tag ID (G-…, AW-… or GTM-…; leave empty to disable)</label><input id="g" name="google_tag_id" value="{{ store.google_tag_id }}">
-<p><button>Save settings</button></p></form>{% endblock %}
+{% extends "layout.njk" %}{% block title %}Settings{% endblock %}
+{% block main %}
+<h1 class="mb-3">Settings</h1>
+<form class="card" method="post" action="/admin/settings"><div class="card-body">
+  <div><label class="form-label" for="n">Store name</label><input class="form-control" id="n" name="store_name" required maxlength="60" value="{{ store.store_name }}"></div>
+  <div><label class="form-label" for="t">Tagline</label><input class="form-control" id="t" name="tagline" maxlength="140" value="{{ store.tagline }}"></div>
+  <div><label class="form-label" for="e">Seller email</label><input class="form-control" id="e" name="seller_email" type="email" value="{{ store.seller_email }}"><div class="form-text">New orders go here. Defaults to the admin email.</div></div>
+  <div class="row">
+    <div class="col-6"><label class="form-label" for="c">Currency</label><input class="form-control" id="c" name="currency" required maxlength="3" value="{{ store.currency }}"></div>
+    <div class="col-6"><label class="form-label" for="f">Flat shipping fee</label><input class="form-control" id="f" name="shipping_fee" inputmode="decimal" value="{{ store.shipping_fee_cents | amount }}"></div>
+  </div>
+  <div><label class="form-label" for="g">Google tag ID</label><input class="form-control" id="g" name="google_tag_id" value="{{ store.google_tag_id }}"><div class="form-text">G-…, AW-… or GTM-…. Leave empty to disable.</div></div>
+  <div><button class="btn-solid theme-primary">Save settings</button></div>
+</div></form>
+{% endblock %}

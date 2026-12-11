@@ -1,4 +1,11 @@
 {% extends "layout.njk" %}{% block title %}Sign in{% endblock %}
-{% block main %}<div class="card" style="max-width:380px;margin:8vh auto"><h1>Sign in</h1>
-<form method="post" action="/admin/login"><label for="e">Email</label><input id="e" type="email" name="email" required autofocus>
-<label for="p">Password</label><input id="p" type="password" name="password" required><p><button>Sign in</button></p></form></div>{% endblock %}
+{% block main %}
+<div class="card login-card mx-auto"><div class="card-body">
+  <h1 class="text-center">{{ store.store_name }}</h1>
+  <form method="post" action="/admin/login">
+    <div class="mb-3"><label class="form-label" for="e">Email</label><input class="form-control" id="e" type="email" name="email" autocomplete="username" required autofocus></div>
+    <div class="mb-4"><label class="form-label" for="p">Password</label><input class="form-control" id="p" type="password" name="password" autocomplete="current-password" required></div>
+    <button class="btn-solid theme-primary w-100">Sign in</button>
+  </form>
+</div></div>
+{% endblock %}

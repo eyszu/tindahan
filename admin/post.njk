@@ -1,7 +1,12 @@
-{% extends "layout.njk" %}{% block title %}{{ post.title or "New post" }}{% endblock %}{% block main %}<h1>{{ post.title or "New post" }}</h1>
-<form class="card" method="post" action="/admin/journal{% if post.id %}/{{ post.id }}{% endif %}">
-<label for="t">Title</label><input id="t" name="title" required maxlength="150" value="{{ post.title }}">
-<label for="s">Address (optional)</label><input id="s" name="slug" maxlength="80" value="{{ post.slug }}">
-<label for="b">Content (Markdown)</label><textarea id="b" name="body" required style="min-height:340px;font-family:ui-monospace,monospace">{{ post.body }}</textarea>
-<label><input type="checkbox" name="published" {% if post.published %}checked{% endif %}> Published</label><p><button>Save</button></p></form>
-{% if post.id %}<form method="post" action="/admin/journal/{{ post.id }}/delete"><button class="danger">Delete post</button></form>{% endif %}{% endblock %}
+{% extends "layout.njk" %}{% block title %}{{ post.title or "New post" }}{% endblock %}
+{% block main %}
+<h1 class="mb-3">{{ post.title or "New post" }}</h1>
+<form class="card mb-4" method="post" action="/admin/journal{% if post.id %}/{{ post.id }}{% endif %}"><div class="card-body">
+  <div><label class="form-label" for="t">Title</label><input class="form-control" id="t" name="title" required maxlength="150" value="{{ post.title }}"></div>
+  <div><label class="form-label" for="s">Address (optional)</label><input class="form-control" id="s" name="slug" maxlength="80" value="{{ post.slug }}"></div>
+  <div><label class="form-label" for="b">Content (Markdown)</label><textarea class="form-control editor font-monospace" id="b" name="body" required>{{ post.body }}</textarea></div>
+  <label class="d-flex gap-2 align-items-center"><input class="check" type="checkbox" name="published" {% if post.published %}checked{% endif %}> Published</label>
+  <div><button class="btn-solid theme-primary">Save</button></div>
+</div></form>
+{% if post.id %}<form method="post" action="/admin/journal/{{ post.id }}/delete"><button class="btn-outline theme-danger">Delete post</button></form>{% endif %}
+{% endblock %}

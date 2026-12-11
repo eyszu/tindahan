@@ -1,13 +1,26 @@
-{% extends "layout.njk" %}{% block title %}{{ product.title or "New product" }}{% endblock %}{% block main %}<h1>{{ product.title or "New product" }}</h1>
-<form class="card" method="post" enctype="multipart/form-data" action="/admin/products{% if product.id %}/{{ product.id }}{% endif %}">
-<label for="t">Title</label><input id="t" name="title" required maxlength="150" value="{{ product.title }}">
-<label for="d">Description</label><textarea id="d" name="description" maxlength="5000">{{ product.description }}</textarea>
-<label for="p">Price ({{ store.currency }})</label><input id="p" name="price" required inputmode="decimal" value="{% if product.id %}{{ product.price_cents | amount }}{% endif %}">
-<label for="s">Stock</label><input id="s" name="stock" type="number" min="0" required value="{{ product.stock }}">
-<label for="i">Add images (PNG, JPEG, GIF, WebP; up to 8 at a time, 5 MB each)</label><input id="i" type="file" name="images" accept="image/png,image/jpeg,image/gif,image/webp" multiple>
-<label><input type="checkbox" name="published" {% if product.published %}checked{% endif %}> Visible in store</label>
-<p><button>Save product</button></p></form>
-{% if images.length %}<div class="card"><h2>Images</h2><p class="mute">The first one is the cover.</p><div class="row thumbs">{% for image in images %}
-<form method="post" action="/admin/products/{{ product.id }}/images"><img src="/images/{{ image.id }}" alt=""><input type="hidden" name="image_id" value="{{ image.id }}">
-<button class="quiet" name="action" value="cover">Cover</button> <button class="danger" name="action" value="delete">Delete</button></form>{% endfor %}</div></div>{% endif %}
-{% if product.id %}<form method="post" action="/admin/products/{{ product.id }}/delete"><button class="danger">Delete product</button></form>{% endif %}{% endblock %}
+{% extends "layout.njk" %}{% block title %}{{ product.title or "New product" }}{% endblock %}
+{% block main %}
+<h1 class="mb-3">{{ product.title or "New product" }}</h1>
+<form class="card mb-4" method="post" enctype="multipart/form-data" action="/admin/products{% if product.id %}/{{ product.id }}{% endif %}"><div class="card-body">
+  <div><label class="form-label" for="t">Title</label><input class="form-control" id="t" name="title" required maxlength="150" value="{{ product.title }}"></div>
+  <div><label class="form-label" for="d">Description</label><textarea class="form-control" id="d" name="description" rows="5" maxlength="5000">{{ product.description }}</textarea></div>
+  <div class="row">
+    <div class="col-6"><label class="form-label" for="p">Price ({{ store.currency }})</label><input class="form-control" id="p" name="price" required inputmode="decimal" value="{% if product.id %}{{ product.price_cents | amount }}{% endif %}"></div>
+    <div class="col-6"><label class="form-label" for="s">Stock</label><input class="form-control" id="s" name="stock" type="number" min="0" required value="{{ product.stock }}"></div>
+  </div>
+  <div><label class="form-label" for="i">Add images</label><input class="form-control" id="i" type="file" name="images" accept="image/png,image/jpeg,image/gif,image/webp" multiple><div class="form-text">PNG, JPEG, GIF or WebP. Up to 8 at a time, 5 MB each.</div></div>
+  <label class="d-flex gap-2 align-items-center"><input class="check" type="checkbox" name="published" {% if product.published %}checked{% endif %}> Visible in store</label>
+  <div><button class="btn-solid theme-primary">Save product</button></div>
+</div></form>
+{% if images.length %}
+<div class="card mb-4"><div class="card-header">Images (the first one is the cover)</div><div class="card-body"><div class="d-flex flex-wrap gap-3">
+  {% for image in images %}
+  <form method="post" action="/admin/products/{{ product.id }}/images">
+    <img class="thumb rounded d-block mb-2" src="/images/{{ image.id }}" alt=""><input type="hidden" name="image_id" value="{{ image.id }}">
+    <div class="d-flex gap-1"><button class="btn-outline theme-inverse btn-sm" name="action" value="cover">Cover</button><button class="btn-subtle theme-danger btn-sm" name="action" value="delete">Delete</button></div>
+  </form>
+  {% endfor %}
+</div></div></div>
+{% endif %}
+{% if product.id %}<form method="post" action="/admin/products/{{ product.id }}/delete"><button class="btn-outline theme-danger">Delete product</button></form>{% endif %}
+{% endblock %}

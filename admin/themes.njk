@@ -1,9 +1,35 @@
-{% extends "layout.njk" %}{% block title %}Themes{% endblock %}{% block main %}<h1>Themes</h1>
-<div class="card"><table><tr><th>Theme</th><th></th></tr>{% for t in themes %}<tr><td><strong>{{ t.name }}</strong>{% if t.id == active %} · active{% endif %}<div class="mute">{{ t.description or ("built-in" if t.builtin else "imported") }}</div></td>
-<td><div class="row">{% if t.id != active %}<form method="post" action="/admin/themes/{{ t.id }}/activate"><button>Activate</button></form>{% endif %}
-<a href="/admin/themes/{{ t.id }}/export">Export</a>{% if not t.builtin and t.id != active %}<form method="post" action="/admin/themes/{{ t.id }}/delete"><button class="danger">Delete</button></form>{% endif %}</div></td></tr>{% endfor %}</table></div>
-<form class="card" method="post" action="/admin/themes/import" enctype="multipart/form-data"><h2>Import a theme</h2>
-<p class="err">Only import themes from people you trust. A theme can run scripts in your visitors' browsers, and in yours while you are signed in.</p>
-<input type="file" name="theme" accept=".zip" required><p><button>Import</button></p></form>
-<form class="card" method="post" action="/admin/themes/settings"><h2>Customize the active theme</h2>
-{% for key, value in current %}<label for="s-{{ key }}">{{ key }}</label><input id="s-{{ key }}" name="{{ key }}" value="{{ value }}" maxlength="100">{% endfor %}<p><button>Save</button></p></form>{% endblock %}
+{% extends "layout.njk" %}{% block title %}Themes{% endblock %}
+{% block main %}
+<h1 class="mb-3">Themes</h1>
+<div class="card mb-4"><div class="card-body table-responsive">
+<table class="table mb-0">
+  <tbody>
+  {% for t in themes %}
+  <tr>
+    <td><strong>{{ t.name }}</strong>{% if t.id == active %} <span class="badge badge-subtle theme-success fg-emphasis-success">active</span>{% endif %}<div class="fg-3">{{ t.description or ("built-in" if t.builtin else "imported") }}</div></td>
+    <td><div class="d-flex flex-wrap gap-2 justify-content-end">
+      {% if t.id != active %}<form method="post" action="/admin/themes/{{ t.id }}/activate"><button class="btn-solid theme-primary btn-sm">Activate</button></form>{% endif %}
+      <a class="btn-outline theme-inverse btn-sm" href="/admin/themes/{{ t.id }}/export">Export</a>
+      {% if not t.builtin and t.id != active %}<form method="post" action="/admin/themes/{{ t.id }}/delete"><button class="btn-outline theme-danger btn-sm">Delete</button></form>{% endif %}
+    </div></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div></div>
+<form class="card mb-4" method="post" action="/admin/themes/import" enctype="multipart/form-data">
+  <div class="card-header">Import a theme</div>
+  <div class="card-body">
+    <div class="alert theme-warning fg-emphasis-warning mb-0">Only import themes from people you trust. A theme can run scripts in your visitors' browsers, and in yours while you are signed in.</div>
+    <input class="form-control" type="file" name="theme" accept=".zip" required aria-label="Theme ZIP file">
+    <div><button class="btn-solid theme-primary">Import</button></div>
+  </div>
+</form>
+<form class="card" method="post" action="/admin/themes/settings">
+  <div class="card-header">Customize the active theme</div>
+  <div class="card-body">
+    {% for key, value in current %}<div><label class="form-label" for="s-{{ key }}">{{ key }}</label><input class="form-control" id="s-{{ key }}" name="{{ key }}" value="{{ value }}" maxlength="100"></div>{% endfor %}
+    <div><button class="btn-solid theme-primary">Save</button></div>
+  </div>
+</form>
+{% endblock %}

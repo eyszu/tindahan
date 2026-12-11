@@ -176,6 +176,24 @@ describe('themes', () => {
   })
 })
 
+describe('admin styling', () => {
+  test('Bootstrap is served without a session and used by the admin only', async () => {
+    const css = await get('/admin/assets/minty.min.css')
+    expect(css.status).toBe(200)
+    expect(css.headers.get('content-type')).toContain('text/css')
+    expect(css.headers.get('cache-control')).toContain('max-age=86400')
+    expect(await (await get('/admin/login')).text()).toContain('minty.min.css')
+    expect(await (await get('/')).text()).not.toContain('minty')
+    for (const path of ['/admin', '/admin/products', '/admin/products/new', '/admin/journal', '/admin/journal/new', '/admin/themes', '/admin/settings']) {
+      const response = await get(path, admin)
+      expect(response.status).toBe(200)
+      const html = await response.text()
+      expect(html).toContain('minty.min.css')
+      expect(html).not.toContain('style=')
+    }
+  })
+})
+
 describe('security', () => {
   test('admin needs a session and POSTs must be same-origin', async () => {
     expect((await get('/admin')).headers.get('location')).toBe('/admin/login')
